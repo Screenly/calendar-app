@@ -10,6 +10,7 @@ import {
   isPortrait,
   setupBrandingLogo,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -219,6 +220,7 @@ function cacheElements(): void {
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
+    setupSentry('calendar-app')
     setupErrorHandling()
 
     const { primary } = setupTheme()
